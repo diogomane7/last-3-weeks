@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Weeks to Sept 1 — Peaking Block</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#0F1E1B;
+    --panel:#162A25;
+    --panel-2:#1B332C;
+    --rule:#2C453E;
+    --chalk:#F0F4F1;
+    --muted:#8FA69E;
+    --signal:#F2B705;
+    --alert:#E4572E;
+    --display:'Anton', Impact, sans-serif;
+    --body:'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--pine);
+    color:var(--chalk);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.35;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:22px 16px 64px;}
+
+  /* ---------- hero ---------- */
+  .eyebrow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted);margin:0 0 10px;
+  }
+  h1{
+    font-family:var(--display);font-size:clamp(40px,13vw,74px);
+    line-height:.86;letter-spacing:.01em;text-transform:uppercase;
+    margin:0 0 4px;
+  }
+  h1 .count{color:var(--signal);display:block;}
+  .subhead{color:var(--muted);font-size:18px;margin:0 0 26px;max-width:46ch;}
+
+  /* ---------- load arc (signature) ---------- */
+  .arc{
+    border-top:2px solid var(--chalk);border-bottom:1px solid var(--rule);
+    padding:16px 0 14px;margin:0 0 30px;
+  }
+  .arc-label{
+    font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:12px;
+  }
+  .arc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .arc-col{text-align:left;}
+  .arc-week{
+    font-family:var(--display);font-size:15px;text-transform:uppercase;
+    letter-spacing:.04em;margin-bottom:8px;
+  }
+  .bar{height:8px;background:var(--rule);position:relative;margin-bottom:5px;}
+  .bar span{position:absolute;inset:0 auto 0 0;display:block;}
+  .bar.vol span{background:var(--chalk);}
+  .bar.int span{background:var(--signal);}
+  .bar-key{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.1em;}
+
+  /* ---------- generic blocks ---------- */
+  h2{
+    font-family:var(--display);font-size:26px;text-transform:uppercase;
+    letter-spacing:.02em;margin:38px 0 14px;padding-bottom:8px;
+    border-bottom:2px solid var(--chalk);
+  }
+  .why{list-style:none;margin:0 0 8px;padding:0;}
+  .why li{
+    border-left:3px solid var(--signal);padding:2px 0 2px 14px;margin-bottom:16px;
+  }
+  .why b{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:17px;display:block;margin-bottom:2px;}
+  .why span{color:var(--muted);}
+
+  /* ---------- 1RM calculator ---------- */
+  .calc{background:var(--panel);border:1px solid var(--rule);padding:16px;margin:8px 0 4px;}
+  .calc p{margin:0 0 12px;color:var(--muted);font-size:15px;}
+  .calc-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .field{flex:1 1 150px;}
+  .field label{
+    display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:5px;
+  }
+  .field input{
+    width:100%;background:var(--pine);border:1px solid var(--rule);
+    color:var(--signal);font-family:var(--mono);font-size:18px;
+    padding:10px;border-radius:0;
+  }
+  .field input:focus{outline:2px solid var(--signal);outline-offset:1px;}
+
+  /* ---------- week tabs ---------- */
+  .tabs{display:flex;gap:0;margin:8px 0 0;border-bottom:1px solid var(--rule);}
+  .tab{
+    flex:1;background:none;border:0;border-bottom:3px solid transparent;
+    color:var(--muted);font-family:var(--display);font-size:15px;
+    text-transform:uppercase;letter-spacing:.05em;padding:13px 4px;cursor:pointer;
+  }
+  .tab[aria-selected="true"]{color:var(--chalk);border-bottom-color:var(--signal);}
+  .tab:focus-visible{outline:2px solid var(--signal);outline-offset:-2px;}
+  .week-note{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);
+    text-transform:uppercase;padding:14px 0 4px;
+  }
+
+  /* ---------- day cards ---------- */
+  details.day{border-bottom:1px solid var(--rule);}
+  details.day summary{
+    list-style:none;cursor:pointer;padding:15px 0;display:flex;
+    align-items:baseline;gap:12px;
+  }
+  details.day summary::-webkit-details-marker{display:none;}
+  .dow{
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--muted);
+    width:52px;flex:none;text-transform:uppercase;
+  }
+  .dtitle{font-family:var(--display);font-size:19px;text-transform:uppercase;letter-spacing:.03em;flex:1;}
+  .dtag{
+    font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+    border:1px solid var(--rule);padding:3px 6px;color:var(--muted);flex:none;
+  }
+  .dtag.hard{border-color:var(--signal);color:var(--signal);}
+  .dbody{padding:0 0 20px;}
+
+  .block{margin-bottom:16px;}
+  .block-h{
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--signal);border-bottom:1px solid var(--rule);padding-bottom:5px;margin-bottom:9px;
+  }
+  .ex{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:7px 0;border-bottom:1px dotted var(--rule);}
+  .ex:last-child{border-bottom:0;}
+  .ex-name{font-size:17px;}
+  .ex-load{font-family:var(--mono);font-size:14px;color:var(--signal);text-align:right;white-space:nowrap;}
+  .ex-note{grid-column:1/-1;font-size:14.5px;color:var(--muted);}
+  .swap{color:var(--alert);}
+
+  /* ---------- tendon panel ---------- */
+  .rules{border:2px solid var(--alert);padding:18px;margin-top:10px;}
+  .rules h3{
+    font-family:var(--display);font-size:20px;text-transform:uppercase;
+    letter-spacing:.03em;margin:0 0 12px;color:var(--alert);
+  }
+  .rules ol{margin:0;padding-left:20px;}
+  .rules li{margin-bottom:13px;}
+  .rules li b{color:var(--chalk);}
+  .rules li span{color:var(--muted);}
+
+  /* ---------- table ---------- */
+  table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px;}
+  th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--rule);}
+  th{color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:400;}
+  td:first-child{font-family:var(--body);font-size:16px;}
+  .scroll{overflow-x:auto;}
+
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);color:var(--muted);font-size:14.5px;}
+
+  @media (prefers-reduced-motion:no-preference){
+    details.day[open] .dbody{animation:in .18s ease-out;}
+    @keyframes in{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Lusitânia · Proliga · preseason opens 1 Sept</p>
+  <h1>3 Weeks<span class="count">To Go</span></h1>
+  <p class="subhead">Same six-day skeleton. Half the leg volume, faster bars, real repeated-sprint work, and the tendon loading kept in all the way to the door.</p>
+
+  <div class="arc">
+    <div class="arc-label">Volume ▬ falls · Intensity ▬ holds then eases</div>
+    <div class="arc-grid">
+      <div class="arc-col">
+        <div class="arc-week">Wk 1 · Transition</div>
+        <div class="bar vol"><span style="width:100%"></span></div>
+        <div class="bar int"><span style="width:78%"></span></div>
+        <div class="bar-key">11–16 AUG</div>
+      </div>
+      <div class="arc-col">
+        <div class="arc-week">Wk 2 · Peak</div>
+        <div class="bar vol"><span style="width:72%"></span></div>
+        <div class="bar int"><span style="width:100%"></span></div>
+        <div class="bar-key">17–23 AUG</div>
+      </div>
+      <div class="arc-col">
+        <div class="arc-week">Wk 3 · Taper</div>
+        <div class="bar vol"><span style="width:38%"></span></div>
+        <div class="bar int"><span style="width:70%"></span></div>
+        <div class="bar-key">24–30 AUG</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>What changes, and why</h2>
+  <ul class="why">
+    <li><b>Tempo work comes out, speed goes in</b><span>The 40X0 / 401(1)0 / 3010 tempos on your sheets are hypertrophy and tendon-remodelling tools. They build tissue but they cost soreness and they train the opposite of RFD. Every main lift now moves at maximum concentric speed. Slow tempo survives in exactly one place: the calf raises, where it's the point.</span></li>
+    <li><b>Eight leg exercises become four</b><span>You want to add sprint conditioning and keep plyo quality inside the same 60-minute window. That room has to come from somewhere. Reverse hyper, lying curl, high box step-up, Peterson step-up, supine hip extension and depth jumps all leave.</span></li>
+    <li><b>Depth jumps are gone</b><span>They put the highest peak load of any common plyo through the Achilles, and you're already getting max-intent jumping from box jumps plus two court sessions. Nothing to gain, plenty to lose, three weeks out.</span></li>
+    <li><b>1 Sept is a spike, not a finish line</b><span>Preseason will multiply your jumping and cutting volume overnight. Week 3 should leave you fresh with capacity in reserve — not maximally trained and empty. That's why the taper is real, and why the heavy calf and squat loading stays in it.</span></li>
+    <li><b>Hard days get harder, easy days get easier</b><span>Sprints stay on leg days, before the bar, while you're fresh. The repeated-sprint work goes on Tuesday, so Wednesday is a genuine down day and Thursday's court session lands on rested legs.</span></li>
+  </ul>
+
+  <h2>Your loads</h2>
+  <div class="calc">
+    <p>Enter your current 1RM (or a solid estimate) and every percentage below fills in. Rounded to 2.5&nbsp;kg.</p>
+    <div class="calc-row">
+      <div class="field">
+        <label for="dl">Deadlift 1RM (kg)</label>
+        <input id="dl" type="number" inputmode="decimal" placeholder="e.g. 180">
+      </div>
+      <div class="field">
+        <label for="fs">Front squat 1RM (kg)</label>
+        <input id="fs" type="number" inputmode="decimal" placeholder="e.g. 120">
+      </div>
+    </div>
+  </div>
+
+  <h2>The block</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-week="1">Week 1</button>
+    <button class="tab" role="tab" aria-selected="false" data-week="2">Week 2</button>
+    <button class="tab" role="tab" aria-selected="false" data-week="3">Week 3</button>
+  </div>
+
+  <!-- ============ WEEK 1 ============ -->
+  <section class="weekpane" data-week="1">
+    <p class="week-note">11–16 Aug · Transition · Monday's already gone, so Legs A moves to Wednesday and upper body runs once this week. Skip the LISS on Wednesday.</p>
+
+    <details class="day" open>
+      <summary><span class="dow">Tue 11</span><span class="dtitle">Basketball + RSA</span><span class="dtag hard">Hard</span></summary>
+      <div class="dbody">
+        <div class="block">
+          <div class="block-h">Court — your call</div>
+          <div class="ex"><span class="ex-name">Skill work + scrimmage</span><span class="ex-load">as programmed</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">Finisher — repeated sprint ability</div>
+          <div class="ex"><span class="ex-name">20 m sprints</span><span class="ex-load">2 × (6 reps)</span>
+            <span class="ex-note">25 s between reps, 3 min between blocks. Straight line, no cuts. This is the conditioning basketball actually asks for — short efforts on incomplete rest.</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">Before you step on court</div>
+          <div class="ex"><span class="ex-name">Isometrics — Spanish squat + heel raise hold</span><span class="ex-load">5 × 45 s each</span>
+            <span class="ex-note">Green band + 16 kg KB on the Spanish squat, same as you've been using. ~70% effort, 2 min rest. Done 15–30 min pre-court the analgesic effect carries into the session.</span></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Wed 12</span><span class="dtitle">Legs A — Hinge &amp; Vertical</span><span class="dtag hard">Hard</span></summary>
+      <div class="dbody">
+        <div class="block">
+          <div class="block-h">Prep — 10 min</div>
+          <div class="ex"><span class="ex-name">Jump rope</span><span class="ex-load">3 × 60 s</span></div>
+          <div class="ex"><span class="ex-name">Pogo hops, low &amp; stiff</span><span class="ex-load">2 × 20</span>
+            <span class="ex-note">Ankles locked, knees quiet, ground contact as short as you can make it. This is Achilles stiffness work disguised as a warm-up.</span></div>
+          <div class="ex"><span class="ex-name">Ankle rocks · hip airplanes · glute bridge</span><span class="ex-load">2 × 8 ea</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">A — Speed, while fresh</div>
+          <div class="ex"><span class="ex-name">30 m sprint, 2-point start</span><span class="ex-load">4 reps</span>
+            <span class="ex-note">Full recovery, 2–3 min. Moved to the front of the session: fastest reps are the whole stimulus, and sprinting tired is how Achilles tendons and hamstrings go.</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">B — Contrast pair · 3 rounds</div>
+          <div class="ex"><span class="ex-name">B1 &nbsp;Deadlift from the floor <span class="swap">(deficit removed)</span></span><span class="ex-load" data-lift="dl" data-pct="80">4 × 3 @ 80%</span>
+            <span class="ex-note">Reset each rep, pull every one as fast as you can. 30 s → B2.</span></div>
+          <div class="ex"><span class="ex-name">B2 &nbsp;Box jump, step off</span><span class="ex-load">3 × 3</span>
+            <span class="ex-note">Then 2–3 min back to B1. Step down every time — never jump off.</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">C — Reactive, single leg</div>
+          <div class="ex"><span class="ex-name">Low box jump, single foot</span><span class="ex-load">3 × 3 / side</span>
+            <span class="ex-note">Left leg first, every set. Right matches whatever the left produced — not the other way round.</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">D — Tendon</div>
+          <div class="ex"><span class="ex-name">Straight-leg calf raise, 3·1·3</span><span class="ex-load">3 × 8 heavy</span>
+            <span class="ex-note">Single leg, +10 kg if +7.5 × 10 is still comfortable. Full stretch at the bottom, pause at the top.</span></div>
+          <div class="ex"><span class="ex-name">Spanish squat hold</span><span class="ex-load">4 × 45 s</span></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Thu 13</span><span class="dtitle">Basketball</span><span class="dtag">Moderate</span></summary>
+      <div class="dbody">
+        <div class="block">
+          <div class="block-h">Court only</div>
+          <div class="ex"><span class="ex-name">Skill work + scrimmage</span><span class="ex-load">as programmed</span>
+            <span class="ex-note">No finisher on Thursdays, deliberately. Friday is a hard day and it needs legs.</span></div>
+          <div class="ex"><span class="ex-name">Isometrics, pre-court</span><span class="ex-load">5 × 45 s each</span></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Fri 14</span><span class="dtitle">Legs B — Unilateral &amp; Lateral</span><span class="dtag hard">Hard</span></summary>
+      <div class="dbody">
+        <div class="block">
+          <div class="block-h">Prep — 10 min</div>
+          <div class="ex"><span class="ex-name">Jump rope</span><span class="ex-load">3 × 60 s</span></div>
+          <div class="ex"><span class="ex-name">Band lateral walk, band on feet</span><span class="ex-load">2 × 12 ea</span>
+            <span class="ex-note">Demoted from a working set to a warm-up. It was never worth a training slot.</span></div>
+          <div class="ex"><span class="ex-name">Pogo hops</span><span class="ex-load">2 × 20</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">A — Lateral RFD, while fresh</div>
+          <div class="ex"><span class="ex-name">Skater bound (lateral bound)</span><span class="ex-load">3 × 4 / side</span>
+            <span class="ex-note">Stick each landing for a beat before the next one. This is the closest thing in the gym to a closeout and a defensive slide. Left leg first.</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">B — Sprints</div>
+          <div class="ex"><span class="ex-name">30 m sprint</span><span class="ex-load">4 reps</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">C — Contrast pair · 4 rounds</div>
+          <div class="ex"><span class="ex-name">C1 &nbsp;Front squat <span class="swap">(1¼ rep dropped)</span></span><span class="ex-load" data-lift="fs" data-pct="80">4 × 4 @ 80%</span>
+            <span class="ex-note">Controlled down, violent up. Keep one set of 1¼ reps at ~65% at the end of this week only, as quad-tendon work — then it's out.</span></div>
+          <div class="ex"><span class="ex-name">C2 &nbsp;Approach vertical jump, 2-footed</span><span class="ex-load">3 × 3</span>
+            <span class="ex-note">Reset fully after each rep, as your sheet already says. Measure something — mark on the wall, rim touch — so you can see the taper working.</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">D — Accessory, minimum effective</div>
+          <div class="ex"><span class="ex-name">Front foot elevated split squat, 4″ platform</span><span class="ex-load">2 × 6 / side</span>
+            <span class="ex-note">RPE 7. Left first.</span></div>
+          <div class="ex"><span class="ex-name">Romanian deadlift</span><span class="ex-load">2 × 6 @ 110 kg</span>
+            <span class="ex-note">Off your 130 × 6, this sits around RPE 7. Hamstring insurance, not a growth driver.</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">E — Tendon</div>
+          <div class="ex"><span class="ex-name">Seated calf raise, 2·0·2</span><span class="ex-load">3 × 10 @ 75–80 kg</span>
+            <span class="ex-note">Bent knee loads the soleus, and the soleus carries most of the Achilles load when you run and land. This is the single most valuable set on the page for you.</span></div>
+          <div class="ex"><span class="ex-name">Spanish squat hold</span><span class="ex-load">4 × 45 s</span></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Sat 15</span><span class="dtitle">Upper body</span><span class="dtag">Easy</span></summary>
+      <div class="dbody">
+        <div class="block">
+          <div class="block-h">Keep your session, trimmed</div>
+          <div class="ex"><span class="ex-name">Your usual push / pull / press</span><span class="ex-load">3 × 8</span>
+            <span class="ex-note">Two pulling exercises for every press. Cut isolation work to one arm and one shoulder movement, no more.</span></div>
+          <div class="ex"><span class="ex-name">LISS — treadmill</span><span class="ex-load">20 min @ 11 km/h</span>
+            <span class="ex-note">Cap it here. Don't grow it past 20 min or past 11 km/h — extra aerobic volume now just competes with sprint and jump quality. Swap to bike or incline walk if the Achilles is talking.</span></div>
+          <div class="ex"><span class="ex-name">Isometrics</span><span class="ex-load">5 × 45 s each</span></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Sun 16</span><span class="dtitle">Off</span><span class="dtag">Rest</span></summary>
+      <div class="dbody"><div class="block"><div class="ex"><span class="ex-name">Isometrics only, if you want them</span><span class="ex-load">5 × 45 s</span><span class="ex-note">Walking, sunlight, food, sleep. That's the session.</span></div></div></div>
+    </details>
+  </section>
+
+  <!-- ============ WEEK 2 ============ -->
+  <section class="weekpane" data-week="2" hidden>
+    <p class="week-note">17–23 Aug · Peak · Heaviest bars of the block, fewest reps. Full six days. This is the week that decides what you walk in with.</p>
+
+    <details class="day" open>
+      <summary><span class="dow">Mon 17</span><span class="dtitle">Legs A — Hinge &amp; Vertical</span><span class="dtag hard">Hard</span></summary>
+      <div class="dbody">
+        <div class="block">
+          <div class="block-h">Prep + speed</div>
+          <div class="ex"><span class="ex-name">Rope 3 × 60 s · pogos 2 × 20 · ankle &amp; hip prep</span><span class="ex-load">10 min</span></div>
+          <div class="ex"><span class="ex-name">30 m sprint</span><span class="ex-load">5 reps</span><span class="ex-note">Full recovery. One extra rep than last week — that's the whole sprint progression.</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">A — Contrast pair · 4 rounds</div>
+          <div class="ex"><span class="ex-name">A1 &nbsp;Deadlift from the floor</span><span class="ex-load" data-lift="dl" data-pct="87">4 × 2 @ 87%</span><span class="ex-note">RPE 8, never a grind. If rep 2 slows down noticeably, that's the set — stop there.</span></div>
+          <div class="ex"><span class="ex-name">A2 &nbsp;Box jump, higher box, step off</span><span class="ex-load">3 × 3</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">B — Reactive</div>
+          <div class="ex"><span class="ex-name">Low box jump, single foot</span><span class="ex-load">3 × 4 / side</span><span class="ex-note">Left first.</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">C — Tendon</div>
+          <div class="ex"><span class="ex-name">Straight-leg calf raise, 3·1·3</span><span class="ex-load">3 × 8 heavy</span><span class="ex-note">Add load if last week's felt controlled. Load stays up all block.</span></div>
+          <div class="ex"><span class="ex-name">Spanish squat hold</span><span class="ex-load">4 × 45 s</span></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Tue 18</span><span class="dtitle">Basketball + RSA</span><span class="dtag hard">Hard</span></summary>
+      <div class="dbody">
+        <div class="block">
+          <div class="block-h">Finisher</div>
+          <div class="ex"><span class="ex-name">20 m sprints</span><span class="ex-load">3 × (6 reps)</span>
+            <span class="ex-note">25 s between reps, 3 min between blocks. Make the third block shuttles — 10 m out, 10 m back — so the change of direction shows up once, under fatigue, in a controlled dose.</span></div>
+          <div class="ex"><span class="ex-name">Isometrics, pre-court</span><span class="ex-load">5 × 45 s each</span></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Wed 19</span><span class="dtitle">Upper body + LISS</span><span class="dtag">Easy</span></summary>
+      <div class="dbody">
+        <div class="block">
+          <div class="block-h">Strength bias</div>
+          <div class="ex"><span class="ex-name">Your usual push / pull / press</span><span class="ex-load">4 × 5</span><span class="ex-note">Same movements, heavier bar, fewer reps. Matches what the legs are doing.</span></div>
+          <div class="ex"><span class="ex-name">LISS</span><span class="ex-load">15 min @ 11 km/h</span></div>
+          <div class="ex"><span class="ex-name">Isometrics</span><span class="ex-load">5 × 45 s each</span></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Thu 20</span><span class="dtitle">Basketball</span><span class="dtag">Moderate</span></summary>
+      <div class="dbody"><div class="block"><div class="ex"><span class="ex-name">Court only, no finisher</span><span class="ex-load">as programmed</span></div></div></div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Fri 21</span><span class="dtitle">Legs B — Unilateral &amp; Lateral</span><span class="dtag hard">Hard</span></summary>
+      <div class="dbody">
+        <div class="block">
+          <div class="block-h">Prep + lateral</div>
+          <div class="ex"><span class="ex-name">Rope · band lateral walk · pogos</span><span class="ex-load">10 min</span></div>
+          <div class="ex"><span class="ex-name">Skater bound</span><span class="ex-load">3 × 4 / side</span></div>
+          <div class="ex"><span class="ex-name">30 m sprint</span><span class="ex-load">5 reps</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">A — Contrast pair · 4 rounds</div>
+          <div class="ex"><span class="ex-name">A1 &nbsp;Front squat</span><span class="ex-load" data-lift="fs" data-pct="85">4 × 3 @ 85%</span><span class="ex-note">No 1¼ reps from here on.</span></div>
+          <div class="ex"><span class="ex-name">A2 &nbsp;Approach vertical jump</span><span class="ex-load">3 × 3</span><span class="ex-note">Measure it. You should be jumping higher than week 1 — that's the contrast pairing working.</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">B — Accessory</div>
+          <div class="ex"><span class="ex-name">Front foot elevated split squat</span><span class="ex-load">2 × 6 / side</span></div>
+          <div class="ex"><span class="ex-name">Romanian deadlift</span><span class="ex-load">2 × 5 @ 115 kg</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">C — Tendon</div>
+          <div class="ex"><span class="ex-name">Seated calf raise, 2·0·2</span><span class="ex-load">3 × 10 heavy</span></div>
+          <div class="ex"><span class="ex-name">Spanish squat hold</span><span class="ex-load">4 × 45 s</span></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Sat 22</span><span class="dtitle">Upper body</span><span class="dtag">Easy</span></summary>
+      <div class="dbody"><div class="block">
+        <div class="ex"><span class="ex-name">Push / pull / press</span><span class="ex-load">4 × 5</span></div>
+        <div class="ex"><span class="ex-name">LISS</span><span class="ex-load">15 min</span></div>
+        <div class="ex"><span class="ex-name">Optional tempo runs</span><span class="ex-load">6 × 100 m @ 70%</span><span class="ex-note">Walk back between reps. Only if the legs feel good — this is the first thing to cut if they don't.</span></div>
+      </div></div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Sun 23</span><span class="dtitle">Off</span><span class="dtag">Rest</span></summary>
+      <div class="dbody"><div class="block"><div class="ex"><span class="ex-name">Isometrics only</span><span class="ex-load">5 × 45 s</span></div></div></div>
+    </details>
+  </section>
+
+  <!-- ============ WEEK 3 ============ -->
+  <section class="weekpane" data-week="3" hidden>
+    <p class="week-note">24–30 Aug · Taper · Volume roughly halves, bar speed stays. You should finish this week feeling under-trained. That feeling is the plan working.</p>
+
+    <details class="day" open>
+      <summary><span class="dow">Mon 24</span><span class="dtitle">Legs A — Sharpener</span><span class="dtag">Moderate</span></summary>
+      <div class="dbody">
+        <div class="block">
+          <div class="block-h">Prep + speed</div>
+          <div class="ex"><span class="ex-name">Rope · pogos · ankle &amp; hip prep</span><span class="ex-load">10 min</span></div>
+          <div class="ex"><span class="ex-name">30 m sprint</span><span class="ex-load">3 reps</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">A — Contrast pair · 3 rounds</div>
+          <div class="ex"><span class="ex-name">A1 &nbsp;Deadlift from the floor</span><span class="ex-load" data-lift="dl" data-pct="80">3 × 2 @ 80%</span><span class="ex-note">Should feel easy. Speed only. If it doesn't feel easy, you're carrying more fatigue than you think — drop to 75%.</span></div>
+          <div class="ex"><span class="ex-name">A2 &nbsp;Box jump, step off</span><span class="ex-load">2 × 3</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">B — Reactive</div>
+          <div class="ex"><span class="ex-name">Low box jump, single foot</span><span class="ex-load">2 × 3 / side</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">C — Tendon (load stays, sets drop)</div>
+          <div class="ex"><span class="ex-name">Straight-leg calf raise, 3·1·3</span><span class="ex-load">2 × 8, same load</span><span class="ex-note">Cut the sets, never the weight. Tendon stiffness fades fast and you need it intact on 1 Sept.</span></div>
+          <div class="ex"><span class="ex-name">Spanish squat hold</span><span class="ex-load">4 × 45 s</span></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Tue 25</span><span class="dtitle">Basketball + short RSA</span><span class="dtag">Moderate</span></summary>
+      <div class="dbody"><div class="block">
+        <div class="ex"><span class="ex-name">20 m sprints</span><span class="ex-load">1 × (6 reps)</span><span class="ex-note">One block. Enough to keep the system sharp, not enough to dig a hole.</span></div>
+        <div class="ex"><span class="ex-name">Isometrics, pre-court</span><span class="ex-load">5 × 45 s each</span></div>
+      </div></div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Wed 26</span><span class="dtitle">Upper body — light</span><span class="dtag">Easy</span></summary>
+      <div class="dbody"><div class="block">
+        <div class="ex"><span class="ex-name">Push / pull / press</span><span class="ex-load">2 × 6</span><span class="ex-note">Week 1 loads. No isolation. In and out in 30 minutes.</span></div>
+        <div class="ex"><span class="ex-name">LISS</span><span class="ex-load">10 min or skip</span></div>
+      </div></div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Thu 27</span><span class="dtitle">Basketball</span><span class="dtag">Moderate</span></summary>
+      <div class="dbody"><div class="block"><div class="ex"><span class="ex-name">Court only</span><span class="ex-load">as programmed</span></div></div></div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Fri 28</span><span class="dtitle">Legs B — Sharpener</span><span class="dtag">Moderate</span></summary>
+      <div class="dbody">
+        <div class="block">
+          <div class="block-h">Prep + lateral</div>
+          <div class="ex"><span class="ex-name">Rope · band lateral walk · pogos</span><span class="ex-load">10 min</span></div>
+          <div class="ex"><span class="ex-name">Skater bound</span><span class="ex-load">2 × 3 / side</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">A — Contrast pair · 3 rounds</div>
+          <div class="ex"><span class="ex-name">A1 &nbsp;Front squat</span><span class="ex-load" data-lift="fs" data-pct="78">3 × 3 @ 78%</span></div>
+          <div class="ex"><span class="ex-name">A2 &nbsp;Approach vertical jump</span><span class="ex-load">2 × 3</span><span class="ex-note">Measure. This is your readiness check — if it's your best number of the block, the taper landed.</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">B — Tendon</div>
+          <div class="ex"><span class="ex-name">Seated calf raise</span><span class="ex-load">2 × 10, same load</span></div>
+          <div class="ex"><span class="ex-name">Spanish squat hold</span><span class="ex-load">4 × 45 s</span></div>
+        </div>
+        <div class="block">
+          <div class="block-h">Dropped this week</div>
+          <div class="ex"><span class="ex-name">Split squat · RDL · sprints</span><span class="ex-load">—</span><span class="ex-note">All out. Nothing they'd add now arrives before 1 Sept.</span></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Sat 29</span><span class="dtitle">Shootaround</span><span class="dtag">Easy</span></summary>
+      <div class="dbody"><div class="block"><div class="ex"><span class="ex-name">Shooting, ball handling, easy movement</span><span class="ex-load">30–40 min</span><span class="ex-note">No lifting, no running. Isometrics after.</span></div></div></div>
+    </details>
+
+    <details class="day">
+      <summary><span class="dow">Sun 30 – Mon 31</span><span class="dtitle">Off</span><span class="dtag">Rest</span></summary>
+      <div class="dbody"><div class="block"><div class="ex"><span class="ex-name">Isometrics, sleep, food</span><span class="ex-load">—</span><span class="ex-note">Two full days off before the first practice. Show up with something in the tank — day one of preseason is not the day to find out you emptied it in August.</span></div></div></div>
+    </details>
+  </section>
+
+  <h2>Tendon rules</h2>
+  <div class="rules">
+    <h3>These override the programme</h3>
+    <ol>
+      <li><b>The 24-hour rule.</b> <span>Discomfort during a session stays at 3/10 or below, settles by the next morning, and morning stiffness is no worse than your normal. If the morning after is worse, that session's jump volume was too high — halve the contacts next time. This is the one dial you steer by, not how the session felt at the time.</span></li>
+      <li><b>Isometrics every day, not twice a week.</b> <span>5 × 45 s at about 70% effort. You have bands at home; there's no reason these live only on upper body days. Best window is 15–30 minutes before court work.</span></li>
+      <li><b>Reduce sets, never load, on the calf raises and squats.</b> <span>Tapering the tendon work is the classic mistake. Capacity fades quickly, and 1 Sept is a step change in landing volume, not a step down.</span></li>
+      <li><b>Left leg first, always.</b> <span>Every unilateral set starts left and the right matches the left's output. Your leg extension gap says the right will happily do the work for both if you let it.</span></li>
+      <li><b>Once preseason starts, gym plyos go to near zero.</b> <span>Practice will supply more jumps and landings than any programme could. Keep the heavy calf work and the isometrics; drop the box jumps and bounds until the tendons prove they're happy with the new load.</span></li>
+      <li><b>Get one physio session before 1 Sept.</b> <span>Someone who can palpate the tendons and watch you land will tell you more in twenty minutes than any programme written from text.</span></li>
+    </ol>
+  </div>
+
+  <h2>Weekly load at a glance</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Element</th><th>Week 1</th><th>Week 2</th><th>Week 3</th></tr></thead>
+      <tbody>
+        <tr><td>Main lift</td><td>4 sets · RPE 7</td><td>4 sets · RPE 8</td><td>3 sets · RPE 6–7</td></tr>
+        <tr><td>Gym jump contacts</td><td>~60 / wk</td><td>~66 / wk</td><td>~36 / wk</td></tr>
+        <tr><td>30 m sprints</td><td>4 × 2 days</td><td>5 × 2 days</td><td>3 × 1 day</td></tr>
+        <tr><td>RSA blocks</td><td>2</td><td>3</td><td>1</td></tr>
+        <tr><td>Upper body</td><td>3 × 8</td><td>4 × 5</td><td>2 × 6</td></tr>
+        <tr><td>LISS</td><td>20 min</td><td>15 min × 2</td><td>10 min or none</td></tr>
+        <tr><td>Isometrics</td><td colspan="3">Daily · 5 × 45 s · all three weeks</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    Percentages assume a fresh, honest 1RM. If yours is a guess, run the first week 5% under and let bar speed tell you the truth. I'm not a clinician — the tendon guidance here is general loading principle, not a diagnosis or a treatment plan.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.tab');
+  var panes = document.querySelectorAll('.weekpane');
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.setAttribute('aria-selected','false'); });
+      t.setAttribute('aria-selected','true');
+      panes.forEach(function(p){ p.hidden = (p.dataset.week !== t.dataset.week); });
+    });
+  });
+
+  function round(v){ return (Math.round(v/2.5)*2.5).toFixed(1).replace(/\.0$/,''); }
+  function refresh(){
+    var vals = { dl: parseFloat(document.getElementById('dl').value),
+                 fs: parseFloat(document.getElementById('fs').value) };
+    document.querySelectorAll('[data-lift]').forEach(function(el){
+      if(!el.dataset.base) el.dataset.base = el.textContent;
+      var max = vals[el.dataset.lift];
+      var pct = parseFloat(el.dataset.pct);
+      if(max && max > 0){
+        el.textContent = el.dataset.base.replace(/@ \d+%/, '@ ' + round(max*pct/100) + ' kg');
+      } else {
+        el.textContent = el.dataset.base;
+      }
+    });
+  }
+  document.getElementById('dl').addEventListener('input', refresh);
+  document.getElementById('fs').addEventListener('input', refresh);
+})();
+</script>
+</body>
+</html>
